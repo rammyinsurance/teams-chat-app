@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.17/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.17",
+  "version": "1.0.0",
+  "id": "e64ac67a-5dc0-41d5-bbe5-acbbda8eaa15",
+  "developer": {
+    "name": "Local Dev",
+    "websiteUrl": "https://example.com",
+    "privacyUrl": "https://example.com/privacy",
+    "termsOfUseUrl": "https://example.com/terms"
+  },
+  "icons": {
+    "color": "color.png",
+    "outline": "outline.png"
+  },
+  "name": {
+    "short": "Team Chat",
+    "full": "Team Chat (Internal)"
+  },
+  "description": {
+    "short": "Internal team chat with roster from Microsoft Graph.",
+    "full": "A chat app for internal team members with real-time synced messaging and a team roster pulled from Microsoft Graph."
+  },
+  "accentColor": "#6264A7",
+  "staticTabs": [
+    {
+      "entityId": "teamChatTab",
+      "name": "Team Chat",
+      "contentUrl": "https://REPLACE_WITH_RENDER_DOMAIN/",
+      "scopes": ["personal"]
+    }
+  ],
+  "permissions": [],
+  "validDomains": [
+    "REPLACE_WITH_RENDER_DOMAIN"
+  ]
+}

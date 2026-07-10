@@ -1,0 +1,12 @@
+{
+  "name": "teams-chat-app",
+  "private": true,
+  "workspaces": [
+    "apps/web",
+    "apps/server"
+  ],
+  "scripts": {
+    "build": "npm run build --workspace=apps/web && npm run build --workspace=apps/server",
+    "start": "npm run start --workspace=apps/server"
+  }
+}

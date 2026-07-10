@@ -1,0 +1,45 @@
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border-color, #e1dfdd);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.app-user {
+  font-weight: 400;
+  opacity: 0.75;
+  font-size: 13px;
+}
+
+.app-main {
+  padding: 16px;
+  flex: 1;
+}
+
+.muted {
+  opacity: 0.65;
+  font-size: 13px;
+}
+
+.centered {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 24px;
+  font-size: 14px;
+}
+
+.centered.error {
+  color: #a4262c;
+}
