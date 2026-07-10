@@ -1,6 +1,50 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { TeamsProvider, useTeams } from "./contexts/TeamsContext";
+import { MessageThread } from "./components/MessageThread";
+import { Composer } from "./components/Composer";
+import { fetchMessageHistory } from "./services/api";
+import { getSocket, type ChatMessage } from "./services/socket";
 import "./App.css";
+
+function ChatShell({ displayName, upn }: { displayName: string; upn?: string }) {
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [loadError, setLoadError] = useState<string | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    fetchMessageHistory()
+      .then((history) => {
+        if (!cancelled) setMessages(history);
+      })
+      .catch((err) => {
+        if (!cancelled) setLoadError(err instanceof Error ? err.message : String(err));
+      });
+
+    const socket = getSocket();
+    const onNewMessage = (message: ChatMessage) => {
+      setMessages((prev) => [...prev, message]);
+    };
+    socket.on("message:new", onNewMessage);
+
+    return () => {
+      cancelled = true;
+      socket.off("message:new", onNewMessage);
+    };
+  }, []);
+
+  function handleSend(text: string) {
+    getSocket().emit("message:send", { senderName: displayName, senderUpn: upn, text });
+  }
+
+  return (
+    <div className="chat">
+      {loadError && <div className="thread-error">Couldn't load history: {loadError}</div>}
+      <MessageThread messages={messages} currentUserUpn={upn} />
+      <Composer onSend={handleSend} />
+    </div>
+  );
+}
 
 function Shell() {
   const { status, context, theme, error } = useTeams();
@@ -33,9 +77,7 @@ function Shell() {
         <span className="app-user">{displayName}</span>
       </header>
       <main className="app-main">
-        <p>Signed in as <strong>{displayName}</strong></p>
-        <p className="muted">{user?.userPrincipalName}</p>
-        <p className="muted">Roster and real-time chat land in the next build phases.</p>
+        <ChatShell displayName={displayName} upn={user?.userPrincipalName} />
       </main>
     </div>
   );
