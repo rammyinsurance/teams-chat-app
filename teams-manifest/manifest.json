@@ -26,12 +26,12 @@
     {
       "entityId": "teamChatTab",
       "name": "Team Chat",
-      "contentUrl": "https://REPLACE_WITH_RENDER_DOMAIN/",
+      "contentUrl": "https://teams-chat-app.onrender.com/",
       "scopes": ["personal"]
     }
   ],
   "permissions": [],
   "validDomains": [
-    "REPLACE_WITH_RENDER_DOMAIN"
+    "teams-chat-app.onrender.com"
   ]
 }

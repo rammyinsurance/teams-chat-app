@@ -24,17 +24,16 @@ function Shell() {
   }
 
   const user = context?.user;
+  const displayName = user?.displayName || user?.userPrincipalName || "Unknown user";
 
   return (
     <div className="app">
       <header className="app-header">
         <span className="app-title">Team Chat</span>
-        <span className="app-user">
-          {user?.displayName ?? user?.userPrincipalName ?? "Unknown user"}
-        </span>
+        <span className="app-user">{displayName}</span>
       </header>
       <main className="app-main">
-        <p>Signed in as <strong>{user?.displayName ?? "—"}</strong></p>
+        <p>Signed in as <strong>{displayName}</strong></p>
         <p className="muted">{user?.userPrincipalName}</p>
         <p className="muted">Roster and real-time chat land in the next build phases.</p>
       </main>
